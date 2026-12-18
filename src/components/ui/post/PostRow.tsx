@@ -36,7 +36,7 @@ export default function PostRow({ post, priority = false }: { post: PostMeta; pr
           href={href}
           tabIndex={-1}
           aria-hidden
-          className="group relative isolate mb-5 block aspect-[16/10] overflow-hidden rounded-xl bg-thumb sm:order-last sm:mb-0 sm:w-[200px] sm:shrink-0 lg:w-[220px]"
+          className="group relative isolate mb-5 block aspect-video overflow-hidden rounded-xl bg-thumb sm:order-last sm:mb-0 sm:w-[240px] sm:shrink-0 lg:w-[260px]"
         >
           <div className="h-full w-full transition-transform duration-(--dur-slow) ease-(--ease-out) motion-safe:group-hover:scale-[1.03]">
             <ThumbImage src={post.thumbnail} priority={priority} className="h-full w-full object-cover" />
