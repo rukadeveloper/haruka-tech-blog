@@ -4,7 +4,7 @@ import { LIST_GRID } from "./BlogList";
 function RowSkeleton() {
   return (
     <li className="border-b border-line py-8 sm:flex sm:items-start sm:gap-6 sm:py-10 lg:gap-8">
-      <div className="skeleton mb-5 aspect-[16/10] w-full !rounded-xl sm:order-last sm:mb-0 sm:w-[200px] sm:shrink-0 lg:w-[220px]" />
+      <div className="skeleton mb-5 aspect-video w-full !rounded-xl sm:order-last sm:mb-0 sm:w-[240px] sm:shrink-0 lg:w-[260px]" />
       <div className="min-w-0 sm:flex-1">
         <div className="skeleton h-8 w-4/5 sm:h-9" />
         <div className="mt-3 flex items-center gap-3">
