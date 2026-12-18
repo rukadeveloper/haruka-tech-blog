@@ -71,7 +71,7 @@
 ## 이미지 · 썸네일 · 커버
 - 본문 이미지: `.post-body img` 는 `max-width: 100%`, 가운데, 반경 12px. 로드 전에는 `img[data-pending]` 이 스피너(SVG 데이터 URI 배경, 최소 220px 높이)를 보인다. `onload` / `onerror` 가 속성을 지운다(오류여도 스피너가 남지 않게).
 - 업로드: 에디터 → `POST /admin/upload`(관리자만) → S3 `images/uploads/<타임스탬프>.<확장자>` 저장 → 응답 `{ url: mediaUrl(key) }` → 본문에는 `/media/images/uploads/...` 가 들어간다. 제공은 `src/app/media/[...key]/route.ts` 가 S3 객체를 스트리밍하고 `Cache-Control: public, max-age=31536000, immutable`. 키가 규칙에 안 맞으면 404, 없으면 404, 그 외 오류는 500.
-- `PostMeta.thumbnail`: DB 값이다. 글 목록 화면(`PostRow`)에는 썸네일이 없고, 관리자 카드(`AdminPostCard`)에서 쓴다.
+- `PostMeta.thumbnail`: DB 값(`resolveThumbnail` 을 거친 값)이다. 글 목록 행(`PostRow`)과 관리자 카드(`AdminPostCard`)에서 쓴다.
 - `resolveThumbnail`(`posts.ts`): DB 의 `thumbnail` 이 `post-covers.json` 의 원래 값(`/media/images/uploads/cover-<slug>-….webp` 등)과 같으면 `/images/post-covers/<slug>.webp` 로 바꾼다. 다르면(에디터에서 직접 바꾼 경우) DB 값을 그대로 쓴다 — 에디터에서 한 수정이 우선한다.
 - `public/images/post-covers/<slug>.webp` — 새 디자인의 글 커버(`scripts/generate-post-covers.mjs` 가 만들고 `post-covers.json` 을 갱신하는 것으로 보인다(추정)). `public/images/thumbs/<slug>.webp` — `generate-thumbnails.mjs` 가 만든 제목 · 카테고리 썸네일(1280×800), 같은 스크립트가 DB `thumbnail` 을 `/images/thumbs/<slug>.webp` 로 갱신한다. `public/images/posts/<slug>/` — 글별 이미지 폴더(용도는 추정: 가져온 옛 글의 본문 이미지).
 

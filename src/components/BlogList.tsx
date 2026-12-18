@@ -53,9 +53,10 @@ export default async function BlogList({ category = "", page = 1, q = "" }: { ca
           <p className="empty mt-8">{query ? "검색 결과가 없습니다." : "등록된 글이 없습니다."}</p>
         ) : (
           <ul>
-            {visible.map((p) => (
+            {visible.map((p, i) => (
               <li key={p.slug}>
-                <PostRow post={p} />
+                {/* 첫 행 썸네일은 첫 화면(모바일은 맨 위 전체 폭)에 보이므로 바로 받는다 */}
+                <PostRow post={p} priority={i === 0} />
               </li>
             ))}
           </ul>
